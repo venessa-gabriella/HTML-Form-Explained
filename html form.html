@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple HTML Form · Explained</title>
+  <!-- A little style to make the form pleasant, but the focus is on the structure -->
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: #f6f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      max-width: 650px;
+      width: 100%;
+      background: white;
+      padding: 2rem 2.5rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      border: 1px solid #e9edf4;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      margin-bottom: 0.5rem;
+      color: #0b1a33;
+      letter-spacing: -0.02em;
+    }
+    .subhead {
+      color: #4a5b6e;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+      font-size: 1rem;
+      background: #f0f5fe;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.4;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: #1e2a44;
+      font-size: 0.95rem;
+    }
+    label .required {
+      color: #c73b3b;
+      margin-left: 3px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      border: 1.5px solid #dce2ec;
+      border-radius: 16px;
+      background: #ffffff;
+      transition: 0.2s;
+      outline: none;
+      color: #0b1a33;
+    }
+    input:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #5d6f83;
+      margin-top: 0.3rem;
+      padding-left: 0.3rem;
+    }
+    .btn {
+      background: #0b1a33;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.15s;
+      width: 100%;
+      letter-spacing: 0.3px;
+      margin-top: 0.5rem;
+    }
+    .btn:hover {
+      background: #1e3a6b;
+      transform: scale(1.01);
+      box-shadow: 0 8px 18px rgba(11,26,51,0.15);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .explain {
+      margin-top: 2.5rem;
+      background: #f8faff;
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid #e4ecf7;
+    }
+    .explain h3 {
+      margin-top: 0;
+      color: #0b1a33;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .explain ul {
+      padding-left: 1.2rem;
+      margin-bottom: 0;
+      color: #1f334a;
+    }
+    .explain li {
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+    .explain code {
+      background: #eef3fc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #0b2b5e;
+      font-weight: 500;
+    }
+    hr {
+      border: none;
+      border-top: 2px dashed #dce2ec;
+      margin: 1.8rem 0 0.8rem 0;
+    }
+    .footer-note {
+      text-align: center;
+      color: #6c7e94;
+      font-size: 0.85rem;
+      margin-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- ========== THE SIMPLE FORM ========== -->
+    <h1>📬 Contact us</h1>
+    <div class="subhead">
+      Simple HTML form — all elements explained below.
+    </div>
+
+    <!-- 
+      𝗙𝗢𝗥𝗠 𝗧𝗔𝗚 
+      - action: where the data is sent (currently "#" = same page)
+      - method: "POST" (send data in body) or "GET" (in URL). 
+                We use POST for typical form submission.
+    -->
+    <form action="#" method="POST" id="sampleForm">
+
+      <!-- 1. Name field -->
+      <div class="form-group">
+        <label for="fullName">
+          Full name <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="fullName" 
+          name="fullName" 
+          placeholder="e.g. Jamie Rivera"
+          required
+        >
+        <div class="hint">Your first and last name.</div>
+      </div>
+
+      <!-- 2. Email field -->
+      <div class="form-group">
+        <label for="emailAddress">
+          Email <span class="required">*</span>
+        </label>
+        <input 
+          type="email" 
+          id="emailAddress" 
+          name="email" 
+          placeholder="you@example.com"
+          required
+        >
+        <div class="hint">We'll never share your email.</div>
+      </div>
+
+      <!-- 3. Message (textarea) -->
+      <div class="form-group">
+        <label for="msgContent">
+          Message <span class="required">*</span>
+        </label>
+        <textarea 
+          id="msgContent" 
+          name="message" 
+          placeholder="Write your message here…"
+          required
+        ></textarea>
+        <div class="hint">At least 10 characters, please.</div>
+      </div>
+
+      <!-- 4. Submit button -->
+      <button type="submit" class="btn">
+        ✉️ Send message
+      </button>
+
+      <!-- 
+        (optional) hidden fields, but we keep it minimal.
+      -->
+    </form>
+
+    <!-- ========== EXPLANATION SECTION ========== -->
+    <hr>
+    <div class="explain">
+      <h3>🧩 Form explained (step by step)</h3>
+      <ul>
+        <li><strong>&lt;form&gt;</strong> – the container. 
+          <code>action="#"</code> means it submits to the same page (or you can set a server URL). 
+          <code>method="POST"</code> sends data in the request body (more secure for forms).
+        </li>
+        <li><strong>&lt;label&gt;</strong> – describes each input. 
+          The <code>for</code> attribute matches the <code>id</code> of the input, so clicking the label focuses the field.
+        </li>
+        <li><strong>&lt;input&gt;</strong> – versatile field. 
+          <code>type="text"</code> for plain text, <code>type="email"</code> for email (browser validates format). 
+          <code>id</code> and <code>name</code> are crucial: <code>name</code> is the key sent to the server.
+        </li>
+        <li><strong>&lt;textarea&gt;</strong> – multiline text. 
+          <code>name="message"</code> identifies the data. You can set rows/cols, but we use CSS for sizing.
+        </li>
+        <li><strong>required</strong> – a boolean attribute that makes the field mandatory. 
+          The browser will prevent submission if empty and show a message.
+        </li>
+        <li><strong>&lt;button type="submit"&gt;</strong> – triggers form submission. 
+          Inside a form, <code>type="submit"</code> is default, so you could just use <code>&lt;button&gt;</code>.
+        </li>
+        <li><strong>placeholder</strong> – gives a hint inside the field, disappears when typing.</li>
+        <li><strong>.hint</strong> – extra helper text (not part of the form logic, but improves UX).</li>
+      </ul>
+      <p style="margin-top: 0.8rem; margin-bottom: 0; color: #2c405c; font-size: 0.95rem;">
+        💡 <strong>Try it:</strong> click "Send message" – the browser will validate the required fields 
+        and show a warning if something is missing. No server is configured, so nothing is actually sent.
+      </p>
+    </div>
+
+    <div class="footer-note">
+      ⚡ Pure HTML + CSS · No JavaScript needed for basic validation.
+    </div>
+  </div>
+</body>
+</html>
